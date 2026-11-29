@@ -16,6 +16,7 @@ use App\Services\Eggs\Sharing\EggImporterService;
 use App\Services\Servers\ServerCreationService;
 use App\Services\Servers\ServerDeletionService;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 use Simplify\EggUpdates\Models\EggTest;
@@ -37,6 +38,9 @@ final class EggTester
     private const INSTALL_SECONDS = 30 * 60;
 
     private const START_SECONDS = 10 * 60;
+
+    /** One run holds the lock at most this long: far longer than its requests to the update link and Wings take. */
+    private const LOCK_SECONDS = 5 * 60;
 
     /** Temporary test ports: above the usual game ranges, below the ephemeral range. */
     public const PORTS = [45000, 45999];
@@ -124,22 +128,33 @@ final class EggTester
     }
 
     /**
-     * Called every minute: moves the running test on, or starts the next one.
+     * Called every minute, and when a test is queued: moves the running test on, or starts the next one. One run at a
+     * time: a queued test stays queued while its test server is made, so a second run (the scheduler's minute during a
+     * click on Test first, or two clicks) would start it again and leave a test server behind (EU-B6). A run that
+     * finds another one busy does nothing; the next minute goes on.
      *
      * @return list<string>
      */
     public static function tick(): array
     {
-        $running = EggTest::query()->where('stage', '!=', EggTest::QUEUED)->first();
-        if ($running === null) {
-            return self::next();
+        $lock = Cache::lock('simplify-eggupdates.test', self::LOCK_SECONDS);
+        if (! $lock->get()) {
+            return [];
         }
         try {
-            return self::advance($running);
-        } catch (\Throwable $exception) {
-            report($exception);
+            $running = EggTest::query()->where('stage', '!=', EggTest::QUEUED)->first();
+            if ($running === null) {
+                return self::next();
+            }
+            try {
+                return self::advance($running);
+            } catch (\Throwable $exception) {
+                report($exception);
 
-            return self::finish($running, false, __('simplify-eggupdates::egg-updates.tests.not_followed', ['reason' => Definition::reason($exception)]));
+                return self::finish($running, false, __('simplify-eggupdates::egg-updates.tests.not_followed', ['reason' => Definition::reason($exception)]));
+            }
+        } finally {
+            $lock->release();
         }
     }
 

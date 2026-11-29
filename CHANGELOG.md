@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Fixed: a click on Test first or Retry at the moment the scheduler's minute ran (or two clicks at once) could start
+  the same test twice. One test server, its port and its copy of the egg then stayed behind. One run now works on the
+  tests at a time.
+
 ## 2.0.0-beta.15
 
 - With Simplify, an egg's row now says why its last test failed or why its update link cannot be checked, with
