@@ -146,7 +146,10 @@ function must(bool $ok, string $why): void
 function eggsPageWithDeadLink(User $admin): string
 {
     $egg = Egg::factory()->create(['name' => 'Smoke Dead Link']);
-    Server::factory()->create(['egg_id' => $egg->id]);
+    $server = Server::factory()->create(['egg_id' => $egg->id]);
+    // The factory gives the server a random port, sometimes one in the test range. This page is also opened after the
+    // steps start counting what Test first leaves behind, where such a port counted as left behind.
+    Allocation::query()->whereKey($server->allocation_id)->update(['port' => EggTester::PORTS[0] - 1]);
     EggUpdate::for($egg->id)->forceFill(['link_failures' => EggUpdate::LINK_FAILURES, 'link_error' => '404 Not Found', 'link_failed_at' => now()])->save();
     EggsTable::reset();
     $html = Livewire::actingAs($admin)->test(EggsList::class)->searchTable('Smoke')->assertHasNoErrors()->html();
