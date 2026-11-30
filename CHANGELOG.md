@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 2.0.0-rc.1
+
+- First release candidate of 2.0.0.
 - Test first no longer gives its test server a token, password, key or licence of your own servers. Before, a setting
   without a usable default got the value your servers use most, so the test server of a Discord bot ran for a few
   minutes with the real token, next to the real bot. Such a setting now keeps its default or gets a made-up value. A
