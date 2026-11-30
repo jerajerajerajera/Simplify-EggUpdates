@@ -83,6 +83,18 @@ namespace {
     $check(TestEnvironment::order('latest', ['1.20']) === ['latest', '1.20'], 'a filled default stays first');
     $check(TestEnvironment::order('', []) === [''], 'without servers the empty default stays');
 
+    // A test server never gets a token, password, key or licence of the egg's own servers (Jeroen 30-11). Such a
+    // variable is known by its environment name or by its name on screen, as eggs spell both in many ways.
+    foreach ([['BOT_TOKEN', 'Bot token'], ['ADMIN_PASSWORD', 'Admin password'], ['STEAM_PASS', 'Steam Password'], ['API_KEY', 'CurseForge API Key'],
+        ['SPOTIFY_CLIENT_SECRET', 'Spotify'], ['CFX_LICENSE', 'CFX license'], ['SRV_PW', 'Server Password'], ['STEAM_ACC', 'Steam Account Token'],
+        ['BASTION_API_AUTH', 'Bastion API Auth'], ['rcon_pwd', 'Remote console'], ['RCON', 'RCON password']] as [$env, $name]) {
+        $check(TestEnvironment::secret($env, $name), $env.' ('.$name.') is not seen as a secret');
+    }
+    foreach ([['LEVEL_NAME', 'Level Name'], ['MODPACK_ID', 'Modpack ID'], ['SERVER_JARFILE', 'Server Jar File'], ['USER_AGENT', 'User Agent'],
+        ['MAX_PLAYERS', 'Max Players'], ['COMMUNITY_GAME_AUTOR', 'Community game author']] as [$env, $name]) {
+        $check(! TestEnvironment::secret($env, $name), $env.' ('.$name.') is seen as a secret');
+    }
+
     // EU-B3: the test server runs on the image the egg's servers use (CurseForge lists Java 8 first), if the new version still has it.
     $images = ['Java 8' => 'yolks:java_8', 'Java 21' => 'yolks:java_21'];
     $check(TestEnvironment::image($images, ['yolks:java_21', 'yolks:java_8']) === 'yolks:java_21', 'the test server does not use the image the servers use');

@@ -51,6 +51,12 @@ admin and is named "Egg update test: <egg>". It listens on 127.0.0.1 only, so no
 EULA (such as Paper) the test server accepts it for the test, and the Test first confirmation says so. With Simplify
 installed it stays out of Simplify's lists, and its page is locked: only Force kill and Retry work.
 
+For a setting without a usable default, such as a modpack ID, the test server uses the value the egg's own servers
+use. It never gets their tokens, passwords, keys or licences: such a setting keeps its default or gets a made-up
+value. A game with an admin password is tested that way. An egg that cannot run without the real value, such as a
+Discord bot or a CurseForge modpack, fails its test, and the reason ends with "This egg needs a value only you have (a
+token or password), so it cannot be tested first". Update such an egg with **Update**.
+
 ## What it sends where
 
 Only the update URL of each egg, as set in the egg itself (for Pelican's eggs that is GitHub, where they are

@@ -12,25 +12,50 @@ use Illuminate\Support\Facades\Validator;
 
 /**
  * The variables of a Test first server. A variable keeps its default when that is filled and valid. An empty default
- * (such as FTB's modpack ID) or one that is not valid (such as Paper's User Agent, a bot token or an admin password)
- * gets the value the egg's own servers use, and otherwise the first of a few neutral values that its own rules accept.
+ * (such as FTB's modpack ID) or one that is not valid (such as Paper's User Agent) gets the value the egg's own
+ * servers use, and otherwise the first of a few neutral values that its own rules accept. A secret (a bot token, an
+ * admin password, an API key) is never taken from the servers: it keeps its default or gets a neutral value.
  */
 final class TestEnvironment
 {
     /** Names the plugin and where it lives, as download services such as PaperMC's ask of a user agent. */
     public const FILLER = 'Simplify-EggUpdates (https://github.com/jerajerajerajera/Simplify-EggUpdates)';
 
+    /**
+     * What the name of a secret holds. Eggs spell it in many ways: BOT_TOKEN, STEAM_PASS, SRV_PWD, API_KEY,
+     * CFX_LICENSE, BASTION_API_AUTH (but an author is no secret).
+     */
+    private const SECRET = '/TOKEN|PASS|PWD|SECRET|KEY|LICEN[CS]E|AUTH(?!OR)/i';
+
     /** @return array<string, string> */
     public static function for(Egg $copy, Egg $egg): array
     {
         $used = self::usedValues($egg);
 
-        /** @var Collection<int, EggVariable> $variables */
-        $variables = $copy->variables()->get();
-
-        return $variables
-            ->mapWithKeys(fn (EggVariable $variable) => [$variable->env_variable => self::value($variable, $used[$variable->env_variable] ?? [])])
+        return self::variables($copy)
+            ->mapWithKeys(fn (EggVariable $variable) => [$variable->env_variable => self::value($variable, self::isSecret($variable) ? [] : $used[$variable->env_variable] ?? [])])
             ->all();
+    }
+
+    /**
+     * Whether the variable holds something only the owner of a server has, going by its environment name and by its
+     * name on screen: some eggs only say it there ("RCON password" for RCON, "Steam Account Token" for STEAM_ACC).
+     */
+    public static function secret(string $environmentName, string $name): bool
+    {
+        return preg_match(self::SECRET, $environmentName.' '.$name) === 1;
+    }
+
+    /**
+     * Whether the test server runs without a secret the egg's servers fill in: one that has no usable default, so
+     * the servers' own value would be the test server's if it were not a secret. A test that fails then says so.
+     */
+    public static function lacksSecret(Egg $copy, Egg $egg): bool
+    {
+        $used = self::usedValues($egg);
+
+        return self::variables($copy)->contains(fn (EggVariable $variable) => self::isSecret($variable)
+            && self::value($variable, $used[$variable->env_variable] ?? []) !== self::value($variable));
     }
 
     /**
@@ -125,6 +150,20 @@ final class TestEnvironment
         $values[] = $start.str_repeat('A', $length - strlen($start.$end)).$end;
 
         return [...$values, '1', '0', 'true'];
+    }
+
+    private static function isSecret(EggVariable $variable): bool
+    {
+        return self::secret((string) $variable->env_variable, (string) $variable->name);
+    }
+
+    /** @return Collection<int, EggVariable> */
+    private static function variables(Egg $egg): Collection
+    {
+        /** @var Collection<int, EggVariable> $variables */
+        $variables = $egg->variables()->get();
+
+        return $variables;
     }
 
     /** @return array<string, list<string>> the values the egg's servers use, per variable, most used first */

@@ -100,7 +100,7 @@ final class EggTester
         $egg = Egg::query()->find($test->egg_id);
         self::finish($test, false, __('simplify-eggupdates::egg-updates.tests.killed'), $server);
 
-        return new Result(true, __('simplify-eggupdates::egg-updates.tests.stopped', ['egg' => $egg->name ?? '']));
+        return new Result(true, __('simplify-eggupdates::egg-updates.tests.kill_done', ['egg' => $egg->name ?? '']));
     }
 
     /** Retry on the test server's page: removes this test server and tests the egg again on a fresh copy. */
@@ -305,7 +305,7 @@ final class EggTester
         $age = $test->stage_at?->diffInSeconds(now()) ?? 0;
         if ($test->stage === EggTest::INSTALLING) {
             if (in_array($status, ['install_failed', 'reinstall_failed'], true)) {
-                return self::finish($test, false, __('simplify-eggupdates::egg-updates.tests.not_installed'), $server);
+                return self::failed($test, $server, __('simplify-eggupdates::egg-updates.tests.not_installed'));
             }
             if ($status === null) {
                 self::acceptEula($server);
@@ -315,17 +315,35 @@ final class EggTester
                 return [__('simplify-eggupdates::egg-updates.tests.starting', ['egg' => $server->name])];
             }
 
-            return $age > self::INSTALL_SECONDS ? self::finish($test, false, __('simplify-eggupdates::egg-updates.tests.install_slow'), $server) : [];
+            return $age > self::INSTALL_SECONDS ? self::failed($test, $server, __('simplify-eggupdates::egg-updates.tests.install_slow')) : [];
         }
         $state = app(DaemonServerRepository::class)->setServer($server)->getDetails()['state'] ?? 'unknown';
         if ($state === 'running') {
             return self::finish($test, true, '');
         }
         if ($state === 'offline' && $age > 30) {
-            return self::finish($test, false, __('simplify-eggupdates::egg-updates.tests.stopped'), $server);
+            return self::failed($test, $server, __('simplify-eggupdates::egg-updates.tests.stopped'));
         }
 
-        return $age > self::START_SECONDS ? self::finish($test, false, __('simplify-eggupdates::egg-updates.tests.start_slow'), $server) : [];
+        return $age > self::START_SECONDS ? self::failed($test, $server, __('simplify-eggupdates::egg-updates.tests.start_slow')) : [];
+    }
+
+    /**
+     * Ends the test of a test server that failed by itself. A test server never gets a token or password of the egg's
+     * servers; when it ran without one that they fill in, the reason says that too: the failure is then most likely
+     * just that, and the admin can do nothing about it.
+     *
+     * @return list<string>
+     */
+    private static function failed(EggTest $test, Server $server, string $reason): array
+    {
+        $egg = Egg::query()->find($test->egg_id);
+        $copy = $test->copy_egg_id ? Egg::query()->find($test->copy_egg_id) : null;
+        if ($egg !== null && $copy !== null && TestEnvironment::lacksSecret($copy, $egg)) {
+            $reason = __('simplify-eggupdates::egg-updates.tests.own_value', ['reason' => $reason]);
+        }
+
+        return self::finish($test, false, $reason, $server);
     }
 
     /**

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Test first no longer gives its test server a token, password, key or licence of your own servers. Before, a setting
+  without a usable default got the value your servers use most, so the test server of a Discord bot ran for a few
+  minutes with the real token, next to the real bot. Such a setting now keeps its default or gets a made-up value. A
+  game with an admin password is tested as before. An egg that cannot run without the real value fails its test, and
+  the reason then ends with "This egg needs a value only you have (a token or password), so it cannot be tested
+  first". Update such an egg with **Update**.
+- Fixed: after Force kill on a test server the message said "the test server stopped while starting". It now says
+  that the test is stopped and its test server deleted, in every language.
 - Fixed: a click on Test first or Retry at the moment the scheduler's minute ran (or two clicks at once) could start
   the same test twice. One test server, its port and its copy of the egg then stayed behind. One run now works on the
   tests at a time.
