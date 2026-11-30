@@ -36,7 +36,7 @@ jobs:
         run: |
           version=$(python3 -c "import json; print(json.load(open('plugin.json'))['version'])")
           slug=$(python3 -c "import json; print(json.load(open('plugin.json'))['id'])")
-          case "$version" in *-beta*) ;; *) echo "Version $version is not a beta: submit stable versions on the Hub yourself."; exit 0;; esac
+          case "$version" in *-beta*|*-rc*) ;; *) echo "Version $version is not a beta or release candidate: submit stable versions on the Hub yourself."; exit 0;; esac
           if [ -z "$HUB_API_KEY" ]; then echo "::warning::No HUB_API_KEY secret: sync $version on the Hub yourself."; exit 0; fi
           commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/v$version" --jq .sha)
           for try in 1 2 3; do
