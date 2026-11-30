@@ -634,6 +634,76 @@ step('the scheduler\'s minute during Test first starts no second test server (EU
     EggTester::kill(Server::query()->where('external_id', 'like', EggTester::MARK.'%')->firstOrFail());
     must($leftovers() === 0, 'left behind after the test: '.$leftoverNames());
 });
+step('Force kill says that the test is stopped and its test server deleted (EU-B7)', function () use ($tested, $leftovers) {
+    EggTester::queue($tested->fresh());
+    $message = EggTester::kill(Server::query()->where('external_id', 'like', EggTester::MARK.'%')->firstOrFail())?->message;
+    must($message === 'The test of '.$tested->fresh()->name.' is stopped and its test server deleted.', 'Force kill says: '.$message);
+    must($leftovers() === 0, 'left behind after Force kill: '.$leftovers());
+});
+// An egg like a Discord bot or a game with an admin password: its servers fill in a token and passwords that only
+// their owner has. A test server never gets those (Jeroen 30-11): it runs with the default or a neutral value.
+$secrets = ['BOT_TOKEN' => 'real-bot-token-0123456789', 'SERVER_PASSWORD' => 'real-join-password', 'RCON' => 'real-rcon-password'];
+$needsOwnValue = 'This egg needs a value only you have (a token or password), so it cannot be tested first';
+step('Test first never gives the test server a token or password of the egg\'s servers', function () use (&$remotes, $node, $secrets) {
+    $bot = remoteEgg('Smoke Bot', $remotes, []);
+    $server = Server::factory()->create(['egg_id' => $bot->id, 'node_id' => $node->id]);
+    // The factory gives the server a random port, sometimes one in the test range, which would count as left behind.
+    Allocation::query()->whereKey($server->allocation_id)->update(['port' => EggTester::PORTS[0] - 2]);
+    // Required without a default, optional, one whose environment name says nothing, and one that is no secret.
+    $variables = [
+        ['BOT_TOKEN', 'Bot token', ['required', 'string']],
+        ['SERVER_PASSWORD', 'Join password', ['nullable', 'string']],
+        ['RCON', 'RCON password', ['required', 'string', 'max:32']],
+        ['LEVEL_NAME', 'Level name', ['required', 'string']],
+    ];
+    foreach ($variables as $sort => [$env, $name, $rules]) {
+        $variable = $bot->variables()->create(['name' => $name, 'description' => 'Smoke', 'env_variable' => $env, 'default_value' => '', 'user_viewable' => true, 'user_editable' => true, 'rules' => $rules, 'sort' => $sort + 1]);
+        ServerVariable::query()->create(['server_id' => $server->id, 'variable_id' => $variable->id, 'variable_value' => $secrets[$env] ?? 'bot world']);
+    }
+    $remotes['smoke-bot'] = array_replace(json_decode(app(EggExporterService::class)->handle($bot->id, EggFormat::JSON), true), ['name' => 'Smoke Bot 2']);
+    // As on a real panel in the mode Test first: the scheduled run finds the update and starts the test.
+    Settings::saveForm(['mode' => 'test']);
+    Runner::run(true);
+    $test = EggTest::query()->where('egg_id', $bot->id)->first();
+    must($test?->stage === 'installing' && EggTest::query()->count() === 1, 'not one test server for the egg: '.($test?->stage ?? 'no test').' '.EggUpdate::query()->find($bot->id)?->test_reason);
+    $values = ServerVariable::query()->where('server_id', $test->server_id)->with('variable')->get()->mapWithKeys(fn (ServerVariable $value) => [$value->variable->env_variable => (string) $value->variable_value])->all();
+    must(array_intersect($values, $secrets) === [], 'the test server got a secret of a real server: '.implode(', ', array_keys(array_intersect($values, $secrets))));
+    must($values['BOT_TOKEN'] !== '' && $values['RCON'] !== '' && $values['SERVER_PASSWORD'] === '', 'a required secret has no neutral value, or an optional one is filled: '.json_encode($values));
+    must($values['LEVEL_NAME'] === 'bot world', 'a value that is no secret is no longer the one the servers use: '.$values['LEVEL_NAME']);
+});
+step('a test that fails without such a value says, after the reason, that the egg needs a value only its owner has', function () use ($admin, $tested, $leftovers, $needsOwnValue, &$wings) {
+    $bot = Egg::query()->where('name', 'Smoke Bot')->firstOrFail();
+    $test = EggTest::query()->where('egg_id', $bot->id)->firstOrFail();
+    Server::query()->whereKey($test->server_id)->update(['status' => null]);
+    $wings = 'starting';
+    EggTester::tick();
+    EggTest::query()->whereKey($test->id)->update(['stage_at' => now()->subMinute()]);
+    $wings = 'offline';
+    EggTester::tick();
+    $state = EggUpdate::query()->find($bot->id);
+    must($state->test_ok === false && $bot->fresh()->name === 'Smoke Bot', 'the stopped test did not fail, or the egg was updated: '.$state->test_reason);
+    must($state->test_reason === 'the test server stopped while starting. '.$needsOwnValue, 'the reason is: '.$state->test_reason);
+    must($leftovers() === 0, 'left behind after the failed test: '.$leftovers());
+    $html = Livewire::actingAs($admin)->test(EggUpdatesWidget::class)->assertHasNoErrors()->html();
+    must(str_contains($html, 'Last test failed: the test server stopped while starting. '.$needsOwnValue), 'the egg\'s row does not say it');
+    $bodies = $admin->fresh()->notifications()->get()->map(fn ($notification) => (string) ($notification->data['body'] ?? ''));
+    must($bodies->contains(fn (string $body) => str_contains($body, 'The test failed: the test server stopped while starting. '.$needsOwnValue.'. The current egg stays.')), 'the notification does not say it');
+    // An egg without such a value keeps its plain reason.
+    must(! str_contains((string) EggUpdate::query()->find($tested->id)?->test_reason, 'only you have'), 'an egg without a token or password says it too');
+});
+step('an egg with a password is still tested: with a neutral value its test passes and updates the egg', function () use ($leftovers, &$wings) {
+    $bot = Egg::query()->where('name', 'Smoke Bot')->firstOrFail();
+    EggTester::queue($bot);
+    $test = EggTest::query()->where('egg_id', $bot->id)->firstOrFail();
+    Server::query()->whereKey($test->server_id)->update(['status' => null]);
+    $wings = 'starting';
+    EggTester::tick();
+    $wings = 'running';
+    EggTester::tick();
+    $state = EggUpdate::query()->find($bot->id);
+    must($state?->test_ok === true && $bot->fresh()->name === 'Smoke Bot 2', 'the test did not pass: '.$state?->test_reason);
+    must($leftovers() === 0, 'left behind after the test: '.$leftovers());
+});
 step('only root admins see the Updates block and its buttons', function () use ($admin) {
     $other = User::factory()->create();
     auth()->setUser($other);
