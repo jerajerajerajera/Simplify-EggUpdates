@@ -610,6 +610,27 @@ step('a test server\'s page is locked: only Force kill and Retry, for root admin
     must($state->test_ok === false && str_contains((string) $state->test_reason, __('simplify-eggupdates::egg-updates.tests.killed')), 'Force kill is not remembered as a stopped test: '.$state->test_reason);
     must($leftovers() === 0, 'left behind after Force kill: '.$leftovers());
 });
+step('the scheduler\'s minute during Test first starts no second test server (EU-B6)', function () use ($tested, $leftovers, $leftoverNames) {
+    // Test first is still making the test server (the copy of the egg comes first) when the scheduler's minute comes
+    // by, or a second click: the same queued test must not start twice, or only the last test server is cleaned up.
+    $cameBy = false;
+    Egg::created(function (Egg $copy) use (&$cameBy) {
+        if (! $cameBy && str_ends_with((string) $copy->name, '(update test)')) {
+            $cameBy = true;
+            EggTester::tick();
+        }
+    });
+    EggTester::queue($tested->fresh());
+    must($cameBy, 'the second run did not come by while the test server was made');
+    // One test, one copy and one test server that the test knows, so it is cleaned up afterwards.
+    $test = EggTest::query()->where('egg_id', $tested->id)->first();
+    $servers = Server::query()->where('external_id', 'like', EggTester::MARK.'%')->pluck('id')->all();
+    $copies = Egg::query()->where('name', 'like', '%(update test)')->count();
+    must($test?->stage === 'installing' && count($servers) === 1 && $copies === 1 && (int) $test->server_id === (int) $servers[0],
+        'the queued test was started twice: '.$leftoverNames().' '.EggUpdate::query()->find($tested->id)?->test_reason);
+    EggTester::kill(Server::query()->where('external_id', 'like', EggTester::MARK.'%')->firstOrFail());
+    must($leftovers() === 0, 'left behind after the test: '.$leftoverNames());
+});
 step('only root admins see the Updates block and its buttons', function () use ($admin) {
     $other = User::factory()->create();
     auth()->setUser($other);
