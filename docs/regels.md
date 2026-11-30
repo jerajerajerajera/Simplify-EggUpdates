@@ -49,6 +49,7 @@ Threads geven zelf geen nummers; ze melden ongenummerd aan de regisseur.
 | WR-14 | Vaste threads, hulpthreads, controle, opruimen | Werkwijze |
 | WR-15 | Screenshots in de repo | Werkwijze |
 | WR-16 | Backlog | Werkwijze |
+| WR-17 | Koppelingen en Explain bij elke fout | Werkwijze |
 | P-1 | Eén product, add-ons binnen Simplify | Product |
 | P-2 | Namen en id's | Product |
 | P-3 | Add-on-contract | Product |
@@ -201,6 +202,13 @@ Requests (R) en wensen (W) staan in `plannen/backlog.md`. Een thread die een nie
 ziet, meldt die aan de regisseur en bouwt hem niet zonder ja van de eigenaar. Documentatie houdt de lijst bij.
 *Vervangt:* R70.
 
+#### WR-17 Koppelingen en Explain bij elke fout
+Wie een koppelpunt tussen plugins toevoegt of wijzigt (tag, event, hook, `Addon`-methode, Customize-keuze, publieke
+klasse), zet het in dezelfde PR in `docs/koppelingen.md` (eerst in de kern), met wie mee moet; de PR-tekst krijgt
+`Mee moeten: …` en de regisseur meldt het aan die threads. Elke foutmelding kan Explains knop krijgen (behalve
+veldvalidatie); een melding die dat niet kan, zegt waarom met `explain: none (reden)`. Ja van de eigenaar 30-11-2026.
+*Bewaakt door:* `tests/koppelingen.php` in elke repo.
+
 ## Product
 
 #### P-1 Eén product, add-ons binnen Simplify
@@ -216,7 +224,7 @@ kernfuncties. Nooit noemen dat Toolkit vroeger een andere naam had.
 *Vervangt:* R4.
 
 #### P-3 Add-on-contract
-`ADDONS.md` (API 10). Een nieuwe `Addon`-methode krijgt altijd een default en een regel in ADDONS.md; een nieuwere
+`ADDONS.md` (`Addon::API`; koppelingen tussen onze plugins in `docs/koppelingen.md`, WR-17). Een nieuwe `Addon`-methode krijgt altijd een default en een regel in ADDONS.md; een nieuwere
 add-on blijft werken op een oudere kern.
 *Bewaakt door:* `tests/addons.php` (kern).
 *Vervangt:* R5.
