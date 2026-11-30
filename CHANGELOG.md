@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- For developers: the list of connections between Simplify's plugins (`docs/koppelingen.md`) and its check are in this repository too. Nothing looks or works different.
+
 - Fixed: on a panel whose cache is Redis (usual on a panel that came from Pterodactyl) the page always said the eggs were not checked yet, and every update link was asked again every minute instead of every six hours. Redis gives the time of the last check back as text; Egg Updates now reads it as a number.
 
 ## 2.0.0-rc.1
