@@ -204,3 +204,51 @@ jobs:
       - name: Laravel log
         if: failure()
         run: grep -h -E '^\[[0-9-]+ [0-9:]+\]' panel/storage/logs/*.log | cut -c1-600 | tail -n 12 || true
+  # A panel that moved from Pterodactyl, with Redis as its cache: Pterodactyl's own database with demo data, migrated
+  # by Pelican, with the Simplify core and this add-on. The lab (tests/lab in the core, see its README) walks through
+  # every page in code as an admin, an owner, a subuser and a visitor, with an empty and a filled cache; then the panel
+  # smoke runs on that panel. Redis gives a cached number back as text, which the file cache of the other jobs never does.
+  moved-panel:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    name: simulation (moved from Pterodactyl, Redis)
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: lab
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+      redis:
+        image: redis:7
+        ports: ['6379:6379']
+        options: >-
+          --health-cmd="redis-cli ping" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      LAB: ${{ github.workspace }}/lab
+      LAB_DB_ADMIN: -h127.0.0.1 -uroot -plab
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, gd, intl, mbstring, pdo_mysql, redis, zip
+          tools: composer
+      - name: Make the moved panel with Simplify and Simplify Egg Updates
+        run: |
+          git clone --quiet --depth 1 https://github.com/jerajerajerajera/simplify.git core
+          core/tests/lab/lab.sh services
+          core/tests/lab/lab.sh panel moved ptero redis
+          core/tests/lab/lab.sh plugins moved core plugin
+      - name: Walk through it
+        run: core/tests/lab/lab.sh walk moved --quick
+      - name: Open the pages (the panel smoke, on this panel)
+        run: core/tests/lab/lab.sh smoke moved simplify-eggupdates
+      - name: What the parts of the walk said
+        if: failure()
+        run: tail -n 30 lab/out/moved/*.txt | cut -c1-600 || true

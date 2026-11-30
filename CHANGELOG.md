@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fixed: on a panel whose cache is Redis (usual on a panel that came from Pterodactyl) the page always said the eggs were not checked yet, and every update link was asked again every minute instead of every six hours. Redis gives the time of the last check back as text; Egg Updates now reads it as a number.
+
 ## 2.0.0-rc.1
 
 - First release candidate of 2.0.0.
