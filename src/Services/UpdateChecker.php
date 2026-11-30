@@ -70,9 +70,22 @@ final class UpdateChecker
 
     public static function checkedAt(): ?Carbon
     {
-        $at = Cache::get(self::CHECKED_AT);
+        $at = self::timestamp(Cache::get(self::CHECKED_AT));
 
-        return is_int($at) ? Carbon::createFromTimestamp($at) : null;
+        return $at === null ? null : Carbon::createFromTimestamp($at);
+    }
+
+    /**
+     * The time of the last check as the cache gives it back, or null when it is not a time. Redis (the usual cache on
+     * a panel that came from Pterodactyl) gives a number back as a string.
+     */
+    public static function timestamp(mixed $value): ?int
+    {
+        if (! is_int($value) && ! (is_string($value) && ctype_digit($value) && strlen($value) <= 12)) {
+            return null;
+        }
+
+        return (int) $value > 0 ? (int) $value : null;
     }
 
     /** Why an update URL failed: its HTTP status ("404 Not Found"), "network" or "invalid". */

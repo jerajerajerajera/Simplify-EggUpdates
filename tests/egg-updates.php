@@ -11,6 +11,33 @@ namespace App\Enums {
     }
 }
 
+// Stand-ins for the cache and the clock: the cache gives a value back the way a real store would (Redis gives a number
+// back as a string).
+
+namespace Illuminate\Support\Facades {
+    class Cache
+    {
+        public static mixed $value = null;
+
+        public static function get(string $key): mixed
+        {
+            return self::$value;
+        }
+    }
+}
+
+namespace Illuminate\Support {
+    class Carbon
+    {
+        public function __construct(public int $timestamp) {}
+
+        public static function createFromTimestamp(int $timestamp): self
+        {
+            return new self($timestamp);
+        }
+    }
+}
+
 namespace {
     function __(string $key): string
     {
@@ -22,13 +49,16 @@ namespace {
     require __DIR__.'/../src/Services/EggTester.php';
     require __DIR__.'/../src/Services/ServerMover.php';
     require __DIR__.'/../src/Services/TestEnvironment.php';
+    require __DIR__.'/../src/Services/UpdateChecker.php';
 
     use App\Enums\EggFormat;
+    use Illuminate\Support\Facades\Cache;
     use Simplify\EggUpdates\Enums\Mode;
     use Simplify\EggUpdates\Services\Definition;
     use Simplify\EggUpdates\Services\EggTester;
     use Simplify\EggUpdates\Services\ServerMover;
     use Simplify\EggUpdates\Services\TestEnvironment;
+    use Simplify\EggUpdates\Services\UpdateChecker;
 
     $failures = [];
     $check = function (bool $ok, string $what) use (&$failures) {
@@ -120,9 +150,20 @@ namespace {
     $check(str_contains($provider, "'simplify.problems'") && str_contains($problems, 'function canExplainProblem') && str_contains($problems, 'function explainProblem'), 'no problem source for Explain');
     $check(substr_count($problems, 'isRootAdmin()') >= 1 && ! str_contains($problems, 'Simplify\\Explain'), 'the problem source does not check root admins, or needs Explain');
 
+    // EU-B8: Redis gives the time of the last check back as a string. It then counted as "never checked": the page
+    // said so, and the scheduler asked every update URL again every minute.
+    Cache::$value = '1796000000';
+    $check(UpdateChecker::checkedAt()?->timestamp === 1796000000, 'the time of the last check that the cache gives back as a string (Redis) is not a time');
+    Cache::$value = 1796000000;
+    $check(UpdateChecker::checkedAt()?->timestamp === 1796000000, 'the time of the last check as a number is not kept');
+    foreach ([null, '', 'yesterday', '-5', '0', 0, '17.5', 17.5, true, ['1796000000'], '99999999999999999999'] as $broken) {
+        Cache::$value = $broken;
+        $check(UpdateChecker::checkedAt() === null, 'a broken time of the last check ('.json_encode($broken).') counts as a time');
+    }
+
     if ($failures !== []) {
         echo "FAIL egg updates:\n  ".implode("\n  ", $failures)."\n";
         exit(1);
     }
-    echo "PASS egg updates: hash, format, names, modes, reasons, test ports, server moves, test values, no Pelican settings gear, on the Eggs page and test logs for Explain\n";
+    echo "PASS egg updates: hash, format, names, modes, reasons, test ports, server moves, test values, no Pelican settings gear, on the Eggs page, test logs for Explain and the time of the last check\n";
 }
