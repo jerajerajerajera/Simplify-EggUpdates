@@ -221,6 +221,9 @@ step('the smoke user is a root admin', function () use ($admin) {
     must($admin->fresh()->isRootAdmin(), 'not a root admin');
 });
 step('Pelican\'s Eggs page renders without updates, without the Updates block, and Egg Updates has no menu item', function () use ($admin) {
+    // This step is about a panel that never checked. On a panel that already did (the migration lab runs the
+    // scheduler before this smoke) the time of that check goes first.
+    cache()->forget('simplify-eggupdates.checked-at');
     $response = http($admin, EggResource::getUrl('index', panel: 'admin'));
     must($response->getStatusCode() === 200, 'HTTP '.$response->getStatusCode().($response->exception ? ': '.$response->exception->getMessage() : ''));
     must(str_contains($response->getContent(), 'Check now'), 'no Check now in the title bar of the Eggs page');
