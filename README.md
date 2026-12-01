@@ -5,27 +5,49 @@
 A [Pelican](https://pelican.dev) plugin that checks every egg for a new version, tells root admins and updates eggs
 safely. The previous version of an egg is always kept, so it can be put back.
 
+## Highlights
+
+- Every egg checked for a new version, with a notice for root admins.
+- Update one egg or all of them; the previous version is always kept, so it can be put back.
+- Test first: a temporary test server tries the new version before the egg is updated, and is always removed.
+- Move servers to the new startup command and image when you are ready.
+
+## All features
+
+### Checking
+
 - Every six hours each egg with an update URL is compared with the version published there, the same way Pelican
-  compares them. The result is kept until the egg is updated, so nothing is missed.
+  compares them. The result is kept until the egg is updated, so nothing is missed. **Check now** checks at once.
 - New versions show up in Pelican's notifications for root admins and in Pelican's own **Eggs** list: a status column
   and the buttons of each egg in its row, with **Check now** and **Update all** in the title bar. One list, one search
   field. Egg Updates has no menu item of its own.
+
+### Updating
+
 - Update one egg or all of them. Running servers keep running and get the new egg at their next start or reinstall.
-- Put back returns the egg to the version it had before the last update. Automatic updates then leave it alone.
+- Choose what happens with new versions: *Ask first* (default), *Update eggs without servers automatically*, *Test
+  first, then update* or *Off*.
+- For root admins Egg Updates' **Update** takes the place of Pelican's own Update button in the egg rows, as Pelican's
+  updates without keeping the previous version. When a Pelican version does not let Egg Updates add buttons to that
+  list, an **Updates** block with the same buttons shows above the list instead.
+
+### Safety
+
+- **Put back** returns the egg to the version it had before the last update. Automatic updates then leave it alone.
 - **Test first**: before an egg that servers use is updated, a temporary test server is made with the new version on
   a free port between 45000 and 45999. Only when it installs and starts is the egg updated. The test server, its port
-  and the copy of the egg are removed either way. Do it by hand per egg, or let it happen for every new version.
+  and the copy of the egg are removed either way, and it never gets a token, password or key of your own servers. Do
+  it by hand per egg, or let it happen for every new version.
 - **Move servers**: servers keep their own startup command and Docker image when an egg is updated. Move servers gives
   servers that still use a command or image the update changed or removed the new one, from their next start. Commands
   and images set by hand stay.
-- Optionally, eggs that no server uses are updated automatically.
-- For root admins Egg Updates' **Update** takes the place of Pelican's own Update button in the egg rows, as Pelican's
-  updates without keeping the previous version. Pelican adds no way for plugins to put buttons in that list; when a
-  Pelican version changes it so Egg Updates cannot add them, an **Updates** block with the same buttons shows above
-  the list instead.
 
-It works on its own. With [Simplify](https://github.com/jerajerajerajera/Simplify) installed it also shows up in
-Simplify's add-on list.
+### With Simplify
+
+- Its settings are in Simplify settings › Add-ons › Egg Updates, and a failed test gets Explain's button with Simplify
+  Explain.
+
+It works on its own; without Simplify its settings open with the gear in the title bar of Pelican's **Eggs** page.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/egg-updates-host-desktop-dark.png">
