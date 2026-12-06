@@ -13,7 +13,10 @@ from pathlib import Path
 import json, re, subprocess, sys, urllib.request
 
 root = Path(__file__).resolve().parent.parent
-HUB_UPDATE_URL = 'https://hub.pelican.dev/plugins/{id}/update.json'
+HUB_UPDATE_URL = 'https://pelican.dev/plugins/{id}/update.json'
+# Pelican retires the old hub. address (announced 5-12-2026): the Hub lives on pelican.dev, and a panel only sends its Hub
+# key (beta builds) to that host. Nothing in the repository may point to the old address.
+OLD_HUB = 'hub.' + 'pelican.dev'
 DOCS = 'https://raw.githubusercontent.com/pelican-dev/docs/main/docs/panel/advanced/plugins.mdx'
 # The Hub's "banned file or process operations" (from its rejection messages), plus PHP's other functions that
 # change files or start processes. The Hub matches the name, so a method of our own with such a name is blocked too
@@ -70,6 +73,11 @@ if 'meta' in manifest:
 expected = HUB_UPDATE_URL.format(id=manifest.get('id', ''))
 if manifest.get('update_url') != expected:
     failures.append(f'plugin.json update_url must be {expected}')
+
+for name in listed_all:
+    path = root / name
+    if path.is_file() and OLD_HUB in path.read_text('utf-8', 'replace'):
+        failures.append(f'{name}: points to {OLD_HUB}; the Hub is on pelican.dev now')
 
 # Updates come from the Hub only (the Hub's review of 0.6.0): no update files, no download_url, no code that reads
 # release files from GitHub.

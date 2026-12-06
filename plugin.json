@@ -12,5 +12,5 @@
     ],
     "panel_version": "^1.0.0-beta38",
     "api_version": 1,
-    "update_url": "https://hub.pelican.dev/plugins/simplify-eggupdates/update.json"
+    "update_url": "https://pelican.dev/plugins/simplify-eggupdates/update.json"
 }
