@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.3
+
 - Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.
 
 ## 2.0.0-rc.2
