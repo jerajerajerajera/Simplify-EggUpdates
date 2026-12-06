@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.
+
 ## 2.0.0-rc.2
 
 - For developers: the list of connections between Simplify's plugins (`docs/koppelingen.md`) and its check are in this repository too. Nothing looks or works different.

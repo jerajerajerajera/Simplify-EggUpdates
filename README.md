@@ -56,7 +56,7 @@ It works on its own; without Simplify its settings open with the gear in the tit
 
 ## Set up
 
-1. Install the plugin from the [Pelican Hub](https://hub.pelican.dev). Updates come from the Hub only.
+1. Install the plugin from the [Pelican Hub](https://pelican.dev). Updates come from the Hub only.
 2. Open the settings: with Simplify under **Simplify settings → Add-ons → Egg Updates**, without Simplify with the gear
    in the title bar of Pelican's **Eggs** page. Choose what happens with new versions: *Ask first* (default), *Update
    eggs without servers automatically*, *Test first, then update* or *Off*.

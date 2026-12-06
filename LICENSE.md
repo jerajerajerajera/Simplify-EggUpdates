@@ -24,7 +24,7 @@ To ask for permission, open an issue in this repository or contact Jeroen on the
 
 ## Pelican Hub
 
-Pelican may host, review, display and distribute this plugin on the Pelican Hub (hub.pelican.dev), as described in the Pelican Hub Terms of Service.
+Pelican may host, review, display and distribute this plugin on the Pelican Hub (pelican.dev), as described in the Pelican Hub Terms of Service.
 
 ## No warranty
 

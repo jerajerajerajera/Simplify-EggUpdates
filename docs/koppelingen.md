@@ -68,6 +68,7 @@ Een nieuwe methode: default + regel in ADDONS.md + `Addon::API` omhoog + een reg
 | KP-32 | addon | `statusPageHead` | simplify | simplify-themes | Themes |
 | KP-33 | addon | `statusPageBody` | simplify | simplify-themes | Themes |
 | KP-34 | addon | `overviewDefaults` | simplify | simplify-themes | Themes; elke nieuwe Customize-keuze hieronder |
+| KP-35 | addon | `mailAccent` | simplify | simplify-themes | Themes (kleur van de mails, Settings › Emails) |
 
 ## Customize-keuzes (overzicht › Customize; `OVERVIEW_DEFAULTS` in `dashboard.js`)
 
@@ -119,3 +120,4 @@ Een thema zet ze met `overviewDefaults()`. **Nieuwe keuze in de kern: Themes bes
 | KP-74 | add-on-klasse | `Simplify\Toolkit\Services\SettingsSections` | simplify-toolkit | simplify-servermaker | Server Maker |
 | KP-75 | add-on-klasse | `Simplify\Hosting\Providers\HostingServiceProvider` | simplify-hosting | simplify-explain | Explain ("Open a ticket" alleen met Hosting) |
 | KP-76 | add-on-klasse | `Simplify\Hosting\Services\Tickets` | simplify-hosting | simplify-explain | Explain (`Tickets::draft`) |
+| KP-77 | add-on-klasse | `Simplify\Hosting\Notifications\TicketMail` | simplify-hosting | simplify | kern (`MailLook::KINDS`: eigen regel boven de ticketmails); hernoemen = kern mee |
