@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Eggs page: tick eggs and choose Update selected to update only those, each keeping its previous version so it can be put back. It takes the place of Pelican's own bulk Update, which kept nothing. Ticked eggs without an update are left alone.
+
 ## 2.0.0-rc.3
 
 - Changed: updates come from pelican.dev, the Pelican Hub's new address. Panels with the Hub key get beta updates again.

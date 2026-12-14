@@ -54,6 +54,8 @@ return [
         'update_all' => 'Aktualizuj wszystko',
         'update_all_heading' => 'Zaktualizować wszystkie eggi (:count)?',
         'update_all_description' => 'Działające serwery dalej działają. Każdy egg zachowuje poprzednią wersję, żebyś mógł ją przywrócić.',
+        'update_selected' => 'Zaktualizuj zaznaczone',
+        'update_selected_heading' => 'Zaktualizować zaznaczone eggi?',
         'move' => 'Przenieś serwery (:count)',
         'move_heading' => 'Przenieść serwery :egg?',
         'move_description' => 'Serwery zachowują własne polecenie startowe i obraz Docker po aktualizacji egga. Serwery, które wciąż używają polecenia lub obrazu zmienionego lub usuniętego przez aktualizację, dostają nowe od następnego startu. Polecenia i obrazy ustawione przez ciebie zostają.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} Dostępna 1 aktualizacja egga|[2,4] Dostępne :count aktualizacje eggów|[5,*] Dostępnych :count aktualizacji eggów',
         'updated_count' => '{0} Nie zaktualizowano żadnego egga|{1} Egg zaktualizowany|[2,4] Zaktualizowano :count eggi|[5,*] Zaktualizowano :count eggów',
         'some_failed' => 'Zaktualizowano: :done, nieudane: :failed',
+        'none_selected' => 'Żaden z zaznaczonych eggów nie ma aktualizacji.',
     ],
     'notifications' => [
         'available_title' => '{1} Aktualizacja egga :egg|[2,*] Aktualizacje eggów: :count',

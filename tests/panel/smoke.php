@@ -813,6 +813,23 @@ step('Egg Updates\' buttons sit in the egg\'s row of Pelican\'s table: Update, T
     eggsTableAction($admin, 'egg_updates_put_back', $egg->fresh());
     must($egg->fresh()->name === 'Smoke Gamma', 'Put back in the row did not restore the egg');
     must(EggUpdate::query()->find($egg->id)->held === true, 'not held after Put back');
+    // Ticked eggs (Jeroen 14-12): Update selected takes the place of Pelican's bulk Update, which keeps nothing, and
+    // updates only the ticked eggs that have an update, each keeping its previous version.
+    EggsTable::reset();
+    $flat = function (array $actions) use (&$flat): array {
+        return array_merge([], ...array_map(fn ($action) => method_exists($action, 'getActions') ? $flat($action->getActions()) : [$action], array_values($actions)));
+    };
+    $bulk = collect($flat(eggsTable($admin)->getToolbarActions()));
+    must($bulk->contains(fn ($action) => $action->getName() === 'egg_updates_update_selected'), 'Update selected is not among the actions for ticked eggs: '.$bulk->map(fn ($action) => $action->getName())->implode(', '));
+    must($bulk->filter(fn ($action) => EggsTable::isPelicansBulkUpdate($action))->isEmpty(), 'Pelican\'s own bulk Update (without keeping the previous version) is still there');
+    $plain = Egg::factory()->create(['name' => 'Smoke Ticked Without Update']);
+    must(UpdatesTable::updateChosen(collect([$plain])) === false, 'Update selected did something with only an egg without an update ticked');
+    EggUpdate::for($egg->id)->fill(['held' => false])->save();
+    Runner::run(true);
+    must(UpdatesTable::updateChosen(collect([$egg->fresh(), $plain])), 'Update selected found no update among the ticked eggs');
+    must($egg->fresh()->name === 'Smoke Gamma 2' && $plain->fresh()->name === 'Smoke Ticked Without Update', 'Update selected did not update just the ticked egg with an update');
+    must(EggBackup::query()->where('egg_id', $egg->id)->exists(), 'Update selected kept no previous version');
+    $plain->delete();
     // Other admins get Pelican's table as it is.
     $other = User::factory()->create();
     EggsTable::reset();

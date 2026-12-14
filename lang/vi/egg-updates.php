@@ -54,6 +54,8 @@ return [
         'update_all' => 'Cập nhật tất cả',
         'update_all_heading' => 'Cập nhật tất cả :count egg?',
         'update_all_description' => 'Server đang chạy vẫn tiếp tục chạy. Mỗi egg giữ phiên bản trước để bạn có thể khôi phục.',
+        'update_selected' => 'Cập nhật mục đã chọn',
+        'update_selected_heading' => 'Cập nhật các egg đã chọn?',
         'move' => 'Chuyển máy chủ (:count)',
         'move_heading' => 'Chuyển các máy chủ của :egg?',
         'move_description' => 'Máy chủ giữ lệnh khởi động và Docker image riêng khi egg được cập nhật. Máy chủ vẫn dùng lệnh hoặc image mà bản cập nhật đã đổi hoặc xóa sẽ nhận cái mới từ lần khởi động tiếp theo. Lệnh và image bạn tự đặt vẫn giữ nguyên.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} Có 1 bản cập nhật egg|[2,*] Có :count bản cập nhật egg',
         'updated_count' => '{0} Không có egg nào được cập nhật|{1} Đã cập nhật egg|[2,*] Đã cập nhật :count egg',
         'some_failed' => ':done đã cập nhật, :failed thất bại',
+        'none_selected' => 'Không egg nào đã chọn có bản cập nhật.',
     ],
     'notifications' => [
         'available_title' => '{1} Cập nhật egg cho :egg|[2,*] Có :count bản cập nhật egg',

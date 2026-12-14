@@ -54,6 +54,8 @@ return [
         'update_all' => '全部更新',
         'update_all_heading' => '更新全部 :count 个 egg？',
         'update_all_description' => '正在运行的服务器会继续运行。每个 egg 都会保留上一个版本，以便恢复。',
+        'update_selected' => '更新所选',
+        'update_selected_heading' => '更新所选的 egg？',
         'move' => '迁移服务器 (:count)',
         'move_heading' => '迁移 :egg 的服务器?',
         'move_description' => 'egg 更新时,服务器会保留自己的启动命令和 Docker 镜像。仍在使用被更新修改或删除的命令或镜像的服务器,将从下次启动起使用新的。你自己设置的命令和镜像保持不变。',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 有 1 个 egg 更新|[2,*] 有 :count 个 egg 更新',
         'updated_count' => '{0} 没有 egg 被更新|{1} egg 已更新|[2,*] 已更新 :count 个 egg',
         'some_failed' => '已更新 :done 个，失败 :failed 个',
+        'none_selected' => '所选的 egg 都没有更新。',
     ],
     'notifications' => [
         'available_title' => '{1} :egg 有 egg 更新|[2,*] 有 :count 个 egg 更新',

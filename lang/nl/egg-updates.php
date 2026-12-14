@@ -54,6 +54,8 @@ return [
         'update_all' => 'Alles bijwerken',
         'update_all_heading' => 'Alle :count eggs bijwerken?',
         'update_all_description' => 'Draaiende servers blijven draaien. Elk egg bewaart zijn vorige versie, zodat je die kunt terugzetten.',
+        'update_selected' => 'Selectie bijwerken',
+        'update_selected_heading' => 'De geselecteerde eggs bijwerken?',
         'move' => 'Servers verplaatsen (:count)',
         'move_heading' => 'Servers van :egg verplaatsen?',
         'move_description' => 'Servers houden hun eigen opstartcommando en Docker-image als een egg wordt bijgewerkt. Servers die nog een commando of image gebruiken dat de update heeft gewijzigd of verwijderd, krijgen het nieuwe, vanaf hun volgende start. Zelf ingestelde commando\'s en images blijven.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 egg-update beschikbaar|[2,*] :count egg-updates beschikbaar',
         'updated_count' => '{0} Geen eggs bijgewerkt|{1} Egg bijgewerkt|[2,*] :count eggs bijgewerkt',
         'some_failed' => ':done bijgewerkt, :failed mislukt',
+        'none_selected' => 'Geen van de geselecteerde eggs heeft een update.',
     ],
     'notifications' => [
         'available_title' => '{1} Egg-update voor :egg|[2,*] :count egg-updates beschikbaar',

@@ -54,6 +54,8 @@ return [
         'update_all' => 'Tümünü güncelle',
         'update_all_heading' => ':count egg\'in tümü güncellensin mi?',
         'update_all_description' => 'Çalışan sunucular çalışmaya devam eder. Her egg önceki sürümünü saklar, böylece geri alabilirsin.',
+        'update_selected' => 'Seçilenleri güncelle',
+        'update_selected_heading' => 'Seçilen egg\'ler güncellensin mi?',
         'move' => 'Sunucuları taşı (:count)',
         'move_heading' => ':egg sunucuları taşınsın mı?',
         'move_description' => 'Bir egg güncellendiğinde sunucular kendi başlatma komutunu ve Docker imajını korur. Güncellemenin değiştirdiği veya kaldırdığı bir komutu ya da imajı hâlâ kullanan sunucular, bir sonraki başlatmadan itibaren yenisini alır. Kendi ayarladığınız komutlar ve imajlar kalır.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 egg güncellemesi var|[2,*] :count egg güncellemesi var',
         'updated_count' => '{0} Hiçbir egg güncellenmedi|{1} Egg güncellendi|[2,*] :count egg güncellendi',
         'some_failed' => ':done güncellendi, :failed başarısız',
+        'none_selected' => 'Seçilen egg\'lerin hiçbirinde güncelleme yok.',
     ],
     'notifications' => [
         'available_title' => '{1} :egg için egg güncellemesi|[2,*] :count egg güncellemesi var',

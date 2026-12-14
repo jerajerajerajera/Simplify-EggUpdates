@@ -54,6 +54,8 @@ return [
         'update_all' => 'تحديث الكل',
         'update_all_heading' => 'تحديث كل الـ eggs (:count)؟',
         'update_all_description' => 'تبقى الخوادم العاملة تعمل. يحتفظ كل egg بإصداره السابق لتتمكن من إرجاعه.',
+        'update_selected' => 'تحديث المحدد',
+        'update_selected_heading' => 'تحديث الـ eggs المحددة؟',
         'move' => 'نقل الخوادم (:count)',
         'move_heading' => 'نقل خوادم :egg؟',
         'move_description' => 'تحتفظ الخوادم بأمر التشغيل وصورة Docker الخاصين بها عند تحديث egg. الخوادم التي ما زالت تستخدم أمرًا أو صورة غيّرها التحديث أو أزالها تحصل على الجديد من تشغيلها التالي. الأوامر والصور التي ضبطتها بنفسك تبقى.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} يوجد تحديث egg واحد|[2,*] توجد :count تحديثات eggs',
         'updated_count' => '{0} لم يُحدَّث أي egg|{1} تم تحديث الـ egg|[2,*] تم تحديث :count eggs',
         'some_failed' => 'حُدّث :done، وفشل :failed',
+        'none_selected' => 'لا يوجد تحديث لأي من الـ eggs المحددة.',
     ],
     'notifications' => [
         'available_title' => '{1} تحديث للـ egg :egg|[2,*] توجد :count تحديثات eggs',

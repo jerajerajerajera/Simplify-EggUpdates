@@ -54,6 +54,8 @@ return [
         'update_all' => 'すべて更新',
         'update_all_heading' => ':count 個の egg をすべて更新しますか？',
         'update_all_description' => '動いているサーバーはそのまま動きます。各 egg は前のバージョンを保存するので、元に戻せます。',
+        'update_selected' => '選択した項目を更新',
+        'update_selected_heading' => '選択した egg を更新しますか？',
         'move' => 'サーバーを移行 (:count)',
         'move_heading' => ':egg のサーバーを移行しますか?',
         'move_description' => 'egg を更新しても、サーバーは自分の起動コマンドと Docker イメージを保ちます。更新で変更または削除されたコマンドやイメージをまだ使っているサーバーは、次回の起動から新しいものを使います。自分で設定したコマンドとイメージはそのままです。',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 件の egg の更新があります|[2,*] :count 件の egg の更新があります',
         'updated_count' => '{0} 更新された egg はありません|{1} egg を更新しました|[2,*] :count 個の egg を更新しました',
         'some_failed' => ':done 件更新、:failed 件失敗',
+        'none_selected' => '選択した egg に更新はありません。',
     ],
     'notifications' => [
         'available_title' => '{1} :egg の egg の更新|[2,*] :count 件の egg の更新があります',

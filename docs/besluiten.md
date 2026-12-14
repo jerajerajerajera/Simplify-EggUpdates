@@ -47,7 +47,7 @@
 | V50 | 2-11 | A: terwijl een server start of stopt, wordt de hoofdknop een rode Force stop | kern |
 | V51 | 2-11 | Ja: één Settings-pagina met tabs, Pelican als één link; opslaan volgens V57 (de autosave uit dit besluit vervalt) | kern |
 | V52 | 2-11 | Voorzichtig ja: Admin wordt een vaste pagina met een menu links, zonder iframe; eerst een proefscherm, en één ontwerp met de hostmodus van V49 | kern, Hosting |
-| V53 | 2-11 | Ja: Appearance alleen nog thema, kleur, logo en menu | kern |
+| V53 | 2-11 | Ja: Appearance alleen nog thema, kleur, logo en menu (aangepast door V68: wat de setup vraagt, blijft ook daarna te wijzigen) | kern |
 | V54 | 2-11 | Vervallen, vervangen door V57 (was: autosave blijft, met "Saved · tijd" of "Saving…" in de titelbalk) | kern, alle add-ons |
 | V55 | 2-11 | Ja: één bottom nav op de telefoon met Servers · New · Admin · Sections; Customize naar de chiprij, Delete alleen in ⋯ | kern, P-22 |
 | V56 | 2-11 | Ja: de serversecties worden één tab met een blad | kern, P-22 |
@@ -58,6 +58,7 @@
 | V65 | 22-11 | Announcements wordt één open model, nog in de beta (stable 2.0.0 wacht hierop en op Khions hertest). Ja op: (1) vóór stable; (2) formulier met vier vragen What / When / Where / Who, voorbeelden ("Start from an example") en een zin in gewone taal; alles open, enkele keuze als schakelaar, meervoudige keuze als pill met vinkje; Repeat hoort bij When; zeldzame filters achter More options; de balk is een eigen keuze met zijn duur; (3) Who krijgt "People with access to the server", standaard bij een servermoment (startmeldingen gingen naar iedereen op het paneel); (4) meer dan één tijd per dag; (5) momenten "server stops" en "server crashes" (crash = stop waar niemand om vroeg); (6) de Schedules-stap "Announcement" blijft bestaan | kern |
 | V66 | 22-11 | 7e add-on Themes (simplify-themes); gebruikers kiezen uit admin-themes (standaard uit); repo + bouwen na stable 2.0.0 incl. kleine kern-API; werkt ook zonder kern. Had eerst ook het nummer V64; hernummerd 28-11 | Themes |
 | V67 | 29-11 | Lijsten in het Simplify-frame hebben één set kolommen: op de computer (rij op één regel, vanaf 1101 px) staan de kolommen van alle rijen onder elkaar, met één rustige rij kolomtitels erboven; een te lange tekst eindigt op … met de hele tekst als tooltip. Telefoon en smalle vensters blijven zoals ze zijn. Vervangt G1 (4-11, "geen kolomtitels") op dit punt. Bij hetzelfde ja ("ik volg alle adviezen"): een klik in het Admin-menu antwoordt meteen (item gemarkeerd, laad-icoon), en alleen pagina's die buiten het paneel iets vragen laden hun inhoud na de pagina (Servers, Nodes, Plugins, Website-statusadres, versielijst Server Maker) | Kern, Server Maker |
+| V68 | 11-12 | Alles wat de setup vraagt, is daarna ook op een gewone pagina te wijzigen, zonder de setup opnieuw te doorlopen: de stijl van de paneelnaam op Appearance (K-B141), de startpagina op General, de systeemcontrole op Health en de nog niet geïnstalleerde add-ons onder Add-ons › Available. Past V53 aan | kern |
 
 ## Zonder nummer (uit projectnotities, 27-10 t/m 2-11)
 

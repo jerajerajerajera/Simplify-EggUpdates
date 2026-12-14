@@ -54,6 +54,8 @@ return [
         'update_all' => '모두 업데이트',
         'update_all_heading' => 'egg :count개를 모두 업데이트할까요?',
         'update_all_description' => '실행 중인 서버는 계속 실행됩니다. 각 egg는 이전 버전을 보관하므로 되돌릴 수 있습니다.',
+        'update_selected' => '선택 항목 업데이트',
+        'update_selected_heading' => '선택한 egg를 업데이트할까요?',
         'move' => '서버 이전 (:count)',
         'move_heading' => ':egg 서버를 이전할까요?',
         'move_description' => 'egg가 업데이트되어도 서버는 자체 시작 명령과 Docker 이미지를 유지합니다. 업데이트로 변경되거나 제거된 명령이나 이미지를 아직 쓰는 서버는 다음 시작부터 새것을 사용합니다. 직접 설정한 명령과 이미지는 그대로 남습니다.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} egg 업데이트 1개 있음|[2,*] egg 업데이트 :count개 있음',
         'updated_count' => '{0} 업데이트된 egg 없음|{1} egg 업데이트됨|[2,*] egg :count개 업데이트됨',
         'some_failed' => ':done개 업데이트, :failed개 실패',
+        'none_selected' => '선택한 egg 중 업데이트가 있는 것이 없습니다.',
     ],
     'notifications' => [
         'available_title' => '{1} :egg egg 업데이트|[2,*] egg 업데이트 :count개 있음',

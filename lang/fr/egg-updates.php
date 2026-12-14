@@ -54,6 +54,8 @@ return [
         'update_all' => 'Tout mettre à jour',
         'update_all_heading' => 'Mettre à jour les :count eggs ?',
         'update_all_description' => 'Les serveurs en marche continuent de tourner. Chaque egg garde sa version précédente pour pouvoir la remettre.',
+        'update_selected' => 'Mettre à jour la sélection',
+        'update_selected_heading' => 'Mettre à jour les eggs sélectionnés ?',
         'move' => 'Basculer les serveurs (:count)',
         'move_heading' => 'Basculer les serveurs de :egg ?',
         'move_description' => 'Les serveurs gardent leur propre commande de démarrage et image Docker quand un egg est mis à jour. Les serveurs qui utilisent encore une commande ou une image modifiée ou supprimée par la mise à jour reçoivent la nouvelle, dès leur prochain démarrage. Les commandes et images que vous avez définies vous-même restent.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 mise à jour d\'egg disponible|[2,*] :count mises à jour d\'eggs disponibles',
         'updated_count' => '{0} Aucun egg mis à jour|{1} Egg mis à jour|[2,*] :count eggs mis à jour',
         'some_failed' => ':done mis à jour, :failed en échec',
+        'none_selected' => 'Aucun des eggs sélectionnés n\'a de mise à jour.',
     ],
     'notifications' => [
         'available_title' => '{1} Mise à jour pour l\'egg :egg|[2,*] :count mises à jour d\'eggs disponibles',

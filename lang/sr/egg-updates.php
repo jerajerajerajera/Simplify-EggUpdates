@@ -54,6 +54,8 @@ return [
         'update_all' => 'Ažuriraj sve',
         'update_all_heading' => 'Ažurirati sve eggove (:count)?',
         'update_all_description' => 'Pokrenuti serveri nastavljaju da rade. Svaki egg čuva prethodnu verziju da bi mogao da je vratiš.',
+        'update_selected' => 'Ažuriraj izabrane',
+        'update_selected_heading' => 'Ažurirati izabrane eggove?',
         'move' => 'Premesti servere (:count)',
         'move_heading' => 'Premestiti servere za :egg?',
         'move_description' => 'Serveri zadržavaju sopstvenu komandu za pokretanje i Docker image kada se egg ažurira. Serveri koji još koriste komandu ili image koje je ažuriranje promenilo ili uklonilo dobijaju nove od sledećeg pokretanja. Komande i image koje ste sami podesili ostaju.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} Dostupno 1 ažuriranje egga|[2,*] Dostupna ažuriranja eggova: :count',
         'updated_count' => '{0} Nijedan egg nije ažuriran|{1} Egg ažuriran|[2,*] Ažurirano eggova: :count',
         'some_failed' => 'Ažurirano: :done, neuspešno: :failed',
+        'none_selected' => 'Nijedan od izabranih eggova nema ažuriranje.',
     ],
     'notifications' => [
         'available_title' => '{1} Ažuriranje za egg :egg|[2,*] Dostupna ažuriranja eggova: :count',
