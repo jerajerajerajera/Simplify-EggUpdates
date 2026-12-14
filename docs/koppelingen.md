@@ -32,10 +32,12 @@ Plugins heten naar hun id: `simplify` (kern), `simplify-toolkit`, `simplify-serv
 | KP-1 | tag | `simplify.addons` | simplify | simplify-toolkit, simplify-servermaker, simplify-eggupdates, simplify-explain, simplify-hosting, simplify-themes | alle add-ons (ADDONS.md) |
 | KP-2 | tag | `simplify.problems` | simplify-explain | simplify, simplify-toolkit, simplify-servermaker, simplify-eggupdates | elke plugin met een eigen foutbron |
 | KP-3 | tag | `simplify.server-settings-sections` | simplify-toolkit | simplify-servermaker | Server Maker (`ToolkitSections`) |
+| KP-78 | tag | `simplify.toolkit.player-counts` | simplify-toolkit | plugins van anderen met een eigen spelersteller (bijv. Universal Query Port) | niemand van ons; de methodes (`id`, `label`, `supports`, `count`) en het antwoord (`online`, `players`, `max`, `names`, `version`) liggen vast (Toolkit README, "For other plugins: player counters") |
 | KP-4 | event | `simplify.push` | simplify | simplify-hosting | Hosting (tickets) |
 | KP-5 | event | `simplify.embed.server` | simplify | simplify-toolkit | Toolkit (`EmbedDetails`), website-plugin |
 | KP-6 | hook | `simplify::problem.actions` | simplify-explain | simplify, simplify-toolkit, simplify-servermaker, simplify-eggupdates | elke plugin met foutmeldingen |
 | KP-7 | browser-event | `simplify:create` | simplify | simplify-servermaker | Server Maker (Create-knoppen in Admin) |
+| KP-79 | browser-event | `simplify-unsaved-done` + `window.SimplifyUnsaved.done()` | simplify (`unsaved.js`, `closeCreate()` in de Create-popup) | simplify-servermaker, simplify-toolkit, simplify-hosting | Server Maker (na Create/Delete draft); add-ons met eigen standalone-balk luisteren naar het event |
 
 ## Addon-methodes (`Simplify\Core\Addons\Addon`, ADDONS.md)
 
