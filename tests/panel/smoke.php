@@ -23,7 +23,6 @@ use App\Services\Eggs\Sharing\EggExporterService;
 use App\Services\Eggs\Sharing\EggImporterService;
 use App\Services\Servers\ServerDeletionService;
 use Filament\Actions\Action;
-use Filament\Actions\ActionGroup;
 use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Filament\Support\Facades\FilamentView;
@@ -817,8 +816,10 @@ step('Egg Updates\' buttons sit in the egg\'s row of Pelican\'s table: Update, T
     // Ticked eggs (Jeroen 14-12): Update selected takes the place of Pelican's bulk Update, which keeps nothing, and
     // updates only the ticked eggs that have an update, each keeping its previous version.
     EggsTable::reset();
-    $bulk = collect(eggsTable($admin)->getToolbarActions())
-        ->flatMap(fn ($action) => $action instanceof ActionGroup ? $action->getActions() : [$action]);
+    $flat = function (array $actions) use (&$flat): array {
+        return array_merge([], ...array_map(fn ($action) => method_exists($action, 'getActions') ? $flat($action->getActions()) : [$action], array_values($actions)));
+    };
+    $bulk = collect($flat(eggsTable($admin)->getToolbarActions()));
     must($bulk->contains(fn ($action) => $action->getName() === 'egg_updates_update_selected'), 'Update selected is not among the actions for ticked eggs: '.$bulk->map(fn ($action) => $action->getName())->implode(', '));
     must($bulk->filter(fn ($action) => EggsTable::isPelicansBulkUpdate($action))->isEmpty(), 'Pelican\'s own bulk Update (without keeping the previous version) is still there');
     $plain = Egg::factory()->create(['name' => 'Smoke Ticked Without Update']);
