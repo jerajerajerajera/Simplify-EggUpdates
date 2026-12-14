@@ -54,6 +54,8 @@ return [
         'update_all' => 'Aktualizovať všetko',
         'update_all_heading' => 'Aktualizovať všetky eggy (:count)?',
         'update_all_description' => 'Bežiace servery bežia ďalej. Každý egg si uchová predchádzajúcu verziu, aby si ju mohol vrátiť.',
+        'update_selected' => 'Aktualizovať vybrané',
+        'update_selected_heading' => 'Aktualizovať vybrané eggy?',
         'move' => 'Presunúť servery (:count)',
         'move_heading' => 'Presunúť servery :egg?',
         'move_description' => 'Servery si pri aktualizácii eggu ponechajú vlastný spúšťací príkaz a Docker image. Servery, ktoré stále používajú príkaz alebo image, ktorý aktualizácia zmenila alebo odstránila, dostanú od ďalšieho štartu nový. Príkazy a image nastavené vami zostávajú.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 dostupná aktualizácia eggu|[2,4] :count dostupné aktualizácie eggov|[5,*] :count dostupných aktualizácií eggov',
         'updated_count' => '{0} Žiadny egg neaktualizovaný|{1} Egg aktualizovaný|[2,4] :count eggy aktualizované|[5,*] :count eggov aktualizovaných',
         'some_failed' => 'Aktualizované: :done, zlyhalo: :failed',
+        'none_selected' => 'Žiadny z vybraných eggov nemá aktualizáciu.',
     ],
     'notifications' => [
         'available_title' => '{1} Aktualizácia eggu :egg|[2,*] Dostupné aktualizácie eggov: :count',

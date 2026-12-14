@@ -54,6 +54,8 @@ return [
         'update_all' => 'Päivitä kaikki',
         'update_all_heading' => 'Päivitetäänkö kaikki :count egg-päivitystä?',
         'update_all_description' => 'Käynnissä olevat palvelimet pysyvät käynnissä. Jokainen egg säilyttää edellisen versionsa, jotta voit palauttaa sen.',
+        'update_selected' => 'Päivitä valitut',
+        'update_selected_heading' => 'Päivitetäänkö valitut eggit?',
         'move' => 'Siirrä palvelimet (:count)',
         'move_heading' => 'Siirretäänkö :egg-palvelimet?',
         'move_description' => 'Palvelimet pitävät oman käynnistyskomentonsa ja Docker-imagensa, kun egg päivitetään. Palvelimet, jotka käyttävät vielä päivityksen muuttamaa tai poistamaa komentoa tai imagea, saavat uuden seuraavasta käynnistyksestä alkaen. Itse asettamasi komennot ja imaget säilyvät.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 egg-päivitys saatavilla|[2,*] :count egg-päivitystä saatavilla',
         'updated_count' => '{0} Yhtään eggiä ei päivitetty|{1} Egg päivitetty|[2,*] :count eggiä päivitetty',
         'some_failed' => ':done päivitetty, :failed epäonnistui',
+        'none_selected' => 'Yhdellekään valitulle eggille ei ole päivitystä.',
     ],
     'notifications' => [
         'available_title' => '{1} Egg-päivitys: :egg|[2,*] :count egg-päivitystä saatavilla',

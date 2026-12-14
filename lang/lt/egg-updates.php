@@ -54,6 +54,8 @@ return [
         'update_all' => 'Atnaujinti visus',
         'update_all_heading' => 'Atnaujinti visus eggus (:count)?',
         'update_all_description' => 'Veikiantys serveriai toliau veikia. Kiekvienas egg išsaugo ankstesnę versiją, kad galėtum ją grąžinti.',
+        'update_selected' => 'Atnaujinti pasirinktus',
+        'update_selected_heading' => 'Atnaujinti pasirinktus eggus?',
         'move' => 'Perkelti serverius (:count)',
         'move_heading' => 'Perkelti :egg serverius?',
         'move_description' => 'Atnaujinus egg, serveriai pasilieka savo paleidimo komandą ir Docker image. Serveriai, kurie dar naudoja atnaujinimo pakeistą ar pašalintą komandą ar image, nuo kito paleidimo gauna naują. Jūsų pačių nustatytos komandos ir image lieka.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} Yra 1 egg atnaujinimas|[2,*] Eggų atnaujinimų: :count',
         'updated_count' => '{0} Neatnaujintas nė vienas egg|{1} Egg atnaujintas|[2,*] Atnaujinta eggų: :count',
         'some_failed' => 'Atnaujinta: :done, nepavyko: :failed',
+        'none_selected' => 'Nė vienas pasirinktas eggas neturi atnaujinimo.',
     ],
     'notifications' => [
         'available_title' => '{1} Egg :egg atnaujinimas|[2,*] Eggų atnaujinimų: :count',

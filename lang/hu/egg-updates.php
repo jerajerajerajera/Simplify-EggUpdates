@@ -54,6 +54,8 @@ return [
         'update_all' => 'Összes frissítése',
         'update_all_heading' => 'Mind a(z) :count egget frissíted?',
         'update_all_description' => 'A futó szerverek tovább futnak. Minden egg megtartja az előző verzióját, hogy vissza tudd állítani.',
+        'update_selected' => 'Kijelöltek frissítése',
+        'update_selected_heading' => 'Frissíted a kijelölt eggeket?',
         'move' => 'Szerverek átállítása (:count)',
         'move_heading' => 'Átállítod :egg szervereit?',
         'move_description' => 'Egy egg frissítésekor a szerverek megtartják saját indítóparancsukat és Docker-image-üket. Azok a szerverek, amelyek még a frissítés által módosított vagy eltávolított parancsot vagy image-et használják, a következő indítástól az újat kapják. A saját beállítású parancsok és image-ek maradnak.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 egg-frissítés elérhető|[2,*] :count egg-frissítés elérhető',
         'updated_count' => '{0} Egy egg sem frissült|{1} Egg frissítve|[2,*] :count egg frissítve',
         'some_failed' => ':done frissítve, :failed sikertelen',
+        'none_selected' => 'A kijelölt eggek egyikéhez sincs frissítés.',
     ],
     'notifications' => [
         'available_title' => '{1} Egg-frissítés: :egg|[2,*] :count egg-frissítés elérhető',

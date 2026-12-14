@@ -54,6 +54,8 @@ return [
         'update_all' => 'Actualizează tot',
         'update_all_heading' => 'Actualizezi toate cele :count eggs?',
         'update_all_description' => 'Serverele pornite merg în continuare. Fiecare egg își păstrează versiunea anterioară ca s-o poți pune înapoi.',
+        'update_selected' => 'Actualizează selecția',
+        'update_selected_heading' => 'Actualizezi egg-urile selectate?',
         'move' => 'Mută serverele (:count)',
         'move_heading' => 'Muți serverele lui :egg?',
         'move_description' => 'Serverele își păstrează comanda de pornire și imaginea Docker proprii când un egg este actualizat. Serverele care încă folosesc o comandă sau o imagine schimbată sau eliminată de actualizare o primesc pe cea nouă, de la următoarea pornire. Comenzile și imaginile setate de tine rămân.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 actualizare de egg disponibilă|[2,*] Actualizări de eggs disponibile: :count',
         'updated_count' => '{0} Niciun egg actualizat|{1} Egg actualizat|[2,*] Eggs actualizate: :count',
         'some_failed' => ':done actualizate, :failed eșuate',
+        'none_selected' => 'Niciunul dintre egg-urile selectate nu are o actualizare.',
     ],
     'notifications' => [
         'available_title' => '{1} Actualizare pentru egg-ul :egg|[2,*] Actualizări de eggs disponibile: :count',

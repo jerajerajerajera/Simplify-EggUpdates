@@ -54,6 +54,8 @@ return [
         'update_all' => 'Perbarui semua',
         'update_all_heading' => 'Perbarui semua :count egg?',
         'update_all_description' => 'Server yang berjalan tetap berjalan. Setiap egg menyimpan versi sebelumnya agar bisa dikembalikan.',
+        'update_selected' => 'Perbarui yang dipilih',
+        'update_selected_heading' => 'Perbarui egg yang dipilih?',
         'move' => 'Pindahkan server (:count)',
         'move_heading' => 'Pindahkan server :egg?',
         'move_description' => 'Server tetap memakai perintah startup dan image Docker miliknya saat egg diperbarui. Server yang masih memakai perintah atau image yang diubah atau dihapus oleh pembaruan mendapat yang baru mulai start berikutnya. Perintah dan image yang Anda atur sendiri tetap.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 pembaruan egg tersedia|[2,*] :count pembaruan egg tersedia',
         'updated_count' => '{0} Tidak ada egg diperbarui|{1} Egg diperbarui|[2,*] :count egg diperbarui',
         'some_failed' => ':done diperbarui, :failed gagal',
+        'none_selected' => 'Tidak ada egg terpilih yang punya pembaruan.',
     ],
     'notifications' => [
         'available_title' => '{1} Pembaruan egg untuk :egg|[2,*] :count pembaruan egg tersedia',

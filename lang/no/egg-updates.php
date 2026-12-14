@@ -54,6 +54,8 @@ return [
         'update_all' => 'Oppdater alle',
         'update_all_heading' => 'Oppdatere alle :count eggs?',
         'update_all_description' => 'Servere som kjører, fortsetter å kjøre. Hvert egg tar vare på forrige versjon, så du kan sette den tilbake.',
+        'update_selected' => 'Oppdater valgte',
+        'update_selected_heading' => 'Oppdatere de valgte eggene?',
         'move' => 'Flytt servere (:count)',
         'move_heading' => 'Flytte serverne til :egg?',
         'move_description' => 'Servere beholder sin egen startkommando og Docker-image når et egg oppdateres. Servere som fortsatt bruker en kommando eller et image som oppdateringen endret eller fjernet, får det nye fra neste start. Kommandoer og images du har satt selv, blir værende.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 egg-oppdatering tilgjengelig|[2,*] :count egg-oppdateringer tilgjengelig',
         'updated_count' => '{0} Ingen eggs oppdatert|{1} Egg oppdatert|[2,*] :count eggs oppdatert',
         'some_failed' => ':done oppdatert, :failed mislyktes',
+        'none_selected' => 'Ingen av de valgte eggene har en oppdatering.',
     ],
     'notifications' => [
         'available_title' => '{1} Egg-oppdatering for :egg|[2,*] :count egg-oppdateringer tilgjengelig',

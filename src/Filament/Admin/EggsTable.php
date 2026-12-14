@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Simplify\EggUpdates\Filament\Admin;
 
 use App\Filament\Components\Actions\UpdateEggAction;
+use App\Filament\Components\Actions\UpdateEggBulkAction;
+use Filament\Actions\BulkActionGroup;
 use Filament\Tables\Table;
 use Simplify\EggUpdates\Services\EggTester;
 
@@ -61,8 +63,37 @@ final class EggsTable
             $table->recordActions([...UpdatesTable::recordActions(inPelicanTable: true), ...$actions])
                 ->description(UpdatesTable::checked())
                 ->poll(fn () => EggTester::busy() ? '10s' : null);
+            self::safeBulkUpdate($table);
         }
         self::$extended = true;
+    }
+
+    /**
+     * Pelican's bulk Update (in the menu of the ticked eggs) updates without keeping the previous version. It makes way
+     * for Egg Updates' Update selected, as the row's Update does (Jeroen 14-12: tick eggs and update them).
+     */
+    private static function safeBulkUpdate(Table $table): void
+    {
+        $changed = false;
+        $toolbar = [];
+        foreach ($table->getToolbarActions() as $action) {
+            if ($action instanceof BulkActionGroup) {
+                $kept = array_values(array_filter($action->getActions(), fn ($inner) => ! self::isPelicansBulkUpdate($inner)));
+                $action = BulkActionGroup::make([...$kept, UpdatesTable::updateSelected()]);
+                $changed = true;
+            }
+            $toolbar[] = $action;
+        }
+        if (! $changed) {
+            $toolbar[] = UpdatesTable::updateSelected();
+        }
+        $table->toolbarActions($toolbar);
+    }
+
+    /** Pelican's own bulk Update, which updates the ticked eggs without keeping their previous version. */
+    public static function isPelicansBulkUpdate(mixed $action): bool
+    {
+        return class_exists(UpdateEggBulkAction::class) && $action instanceof UpdateEggBulkAction;
     }
 
     /** For the panel smoke: as at the start of a request. */

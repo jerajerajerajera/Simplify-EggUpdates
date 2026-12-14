@@ -54,6 +54,8 @@ return [
         'update_all' => 'Update all',
         'update_all_heading' => 'Update all :count eggs?',
         'update_all_description' => 'Running servers keep running. Each egg keeps its previous version, so it can be put back.',
+        'update_selected' => 'Update selected',
+        'update_selected_heading' => 'Update the selected eggs?',
         'move' => 'Move servers (:count)',
         'move_heading' => 'Move the servers of :egg?',
         'move_description' => 'Servers keep their own startup command and Docker image when an egg is updated. Servers that still use a command or image the update changed or removed get the new one, from their next start. Commands and images you set yourself stay.',
@@ -79,6 +81,7 @@ return [
         'available' => '{1} 1 egg update available|[2,*] :count egg updates available',
         'updated_count' => '{0} No eggs updated|{1} Egg updated|[2,*] :count eggs updated',
         'some_failed' => ':done updated, :failed failed',
+        'none_selected' => 'None of the selected eggs has an update.',
     ],
     'notifications' => [
         'available_title' => '{1} Egg update for :egg|[2,*] :count egg updates available',

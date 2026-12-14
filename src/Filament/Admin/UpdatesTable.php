@@ -7,6 +7,7 @@ namespace Simplify\EggUpdates\Filament\Admin;
 use App\Filament\Admin\Resources\Eggs\EggResource;
 use App\Models\Egg;
 use Filament\Actions\Action;
+use Filament\Actions\BulkAction;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Support\Facades\FilamentView;
@@ -15,6 +16,7 @@ use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Table;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 use Illuminate\Support\HtmlString;
 use Livewire\Component;
 use Simplify\Core\Addons\Addon;
@@ -290,12 +292,60 @@ final class UpdatesTable
         ];
     }
 
+    /**
+     * Update selected: the ticked eggs that have an update, each the safe way (the previous version is kept), in the
+     * place of Pelican's own bulk Update, which keeps nothing (EggsTable). Ticked eggs without an update are left alone.
+     */
+    public static function updateSelected(): BulkAction
+    {
+        return BulkAction::make('egg_updates_update_selected')
+            ->label(fn () => __('simplify-eggupdates::egg-updates.actions.update_selected'))
+            ->icon(self::UPDATE_ICON)
+            ->authorize(fn () => self::canManage())
+            ->requiresConfirmation()
+            ->modalHeading(fn () => __('simplify-eggupdates::egg-updates.actions.update_selected_heading'))
+            ->modalDescription(fn () => __('simplify-eggupdates::egg-updates.actions.update_all_description'))
+            ->deselectRecordsAfterCompletion()
+            ->action(function (Collection $records, Component $livewire) {
+                if (self::updateChosen($records)) {
+                    self::reload($livewire);
+                }
+            });
+    }
+
+    /**
+     * Updates the chosen eggs that have an update and leaves the rest alone; false when none of them had one.
+     *
+     * @param  Collection<int, mixed>  $records
+     */
+    public static function updateChosen(Collection $records): bool
+    {
+        abort_unless(self::canManage(), 403);
+        $ids = $records->filter(fn ($egg) => $egg instanceof Egg)->map(fn (Egg $egg) => $egg->getKey())->values()->all();
+        $eggs = Egg::query()->whereKey($ids)->whereIn('id', self::available()->select('egg_id'))->get();
+        if ($eggs->isEmpty()) {
+            Notification::make()->title(__('simplify-eggupdates::egg-updates.messages.none_selected'))->warning()->send();
+
+            return false;
+        }
+        self::updateMany($eggs);
+
+        return true;
+    }
+
     public static function updateAll(): void
+    {
+        abort_unless(self::canManage(), 403);
+        self::updateMany(Egg::query()->whereIn('id', self::available()->select('egg_id'))->get());
+    }
+
+    /** @param  iterable<Egg>  $eggs */
+    private static function updateMany(iterable $eggs): void
     {
         abort_unless(self::canManage(), 403);
         $done = 0;
         $failed = [];
-        foreach (Egg::query()->whereIn('id', self::available()->select('egg_id'))->get() as $egg) {
+        foreach ($eggs as $egg) {
             $result = EggUpdater::update($egg);
             $result->ok ? $done++ : $failed[] = $result->message;
         }
