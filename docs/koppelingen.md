@@ -125,3 +125,4 @@ Een thema zet ze met `overviewDefaults()`. **Nieuwe keuze in de kern: Themes bes
 | KP-75 | add-on-klasse | `Simplify\Hosting\Providers\HostingServiceProvider` | simplify-hosting | simplify-explain | Explain ("Open a ticket" alleen met Hosting) |
 | KP-76 | add-on-klasse | `Simplify\Hosting\Services\Tickets` | simplify-hosting | simplify-explain | Explain (`Tickets::draft`) |
 | KP-77 | add-on-klasse | `Simplify\Hosting\Notifications\TicketMail` | simplify-hosting | simplify | kern (`MailLook::KINDS`: eigen regel boven de ticketmails); hernoemen = kern mee |
+| KP-82 | add-on-klasse | `Simplify\Toolkit\Services\ServerSoftware` | simplify-toolkit | simplify-servermaker | Server Maker (bestaat de klasse, dan laat Server Maker zijn eigen Server software weg; hernoemen = Server Maker mee) |
