@@ -72,6 +72,10 @@ Een nieuwe methode: default + regel in ADDONS.md + `Addon::API` omhoog + een reg
 | KP-34 | addon | `overviewDefaults` | simplify | simplify-themes | Themes; elke nieuwe Customize-keuze hieronder |
 | KP-35 | addon | `mailAccent` | simplify | simplify-themes | Themes (kleur van de mails, Settings › Emails) |
 | KP-80 | addon | `themeHooks` | simplify | simplify-themes (leest), simplify-toolkit (geeft 8 blokken: tk-quick-commands, tk-list, tk-columns, tk-settings, tk-motd, tk-log, tk-counts, tk-connection) | Themes (lijst "Classes and variables" in Developer, stabiele klassen per add-on) |
+| KP-83 | addon | `adminPages` | simplify | simplify-toolkit, simplify-servermaker, simplify-eggupdates, simplify-explain, simplify-hosting, simplify-themes | alle add-ons (plek in het beheermenu; gedeelde sleutels `new-servers`, `game-sites`, `start`) |
+| KP-84 | addon | `tileLinks` | simplify | simplify-toolkit | Toolkit (Update to … op de kaart) |
+| KP-85 | addon | `serverSoftware` | simplify | simplify-toolkit | Toolkit (naam en versie van het modpack) |
+| KP-86 | addon | `lookPages` | simplify | simplify-themes | Themes (My theme onder Customize) |
 
 ## Customize-keuzes (overzicht › Customize; `OVERVIEW_DEFAULTS` in `dashboard.js`)
 
@@ -103,14 +107,15 @@ Een thema zet ze met `overviewDefaults()`. **Nieuwe keuze in de kern: Themes bes
 | Id | Soort | Naam | Aanbieder | Gebruikt door | Wie moet mee |
 |---|---|---|---|---|---|
 | KP-60 | kernklasse | `Simplify\Core\Addons\Addon` | simplify | simplify-toolkit, simplify-servermaker, simplify-eggupdates, simplify-explain, simplify-hosting, simplify-themes | alle add-ons |
-| KP-61 | kernklasse | `Simplify\Core\Addons\Button` | simplify | simplify-servermaker, simplify-hosting, simplify-themes | gebruikers |
+| KP-61 | kernklasse | `Simplify\Core\Addons\Button` | simplify | simplify-toolkit, simplify-servermaker, simplify-hosting, simplify-themes | gebruikers |
 | KP-62 | kernklasse | `Simplify\Core\Filament\Admin\Pages\Settings` | simplify | simplify-toolkit, simplify-servermaker, simplify-eggupdates, simplify-explain, simplify-hosting | `addonUrl()` |
-| KP-63 | kernklasse | `Simplify\Core\Support\PanelSettings` | simplify | simplify-servermaker, simplify-explain | `friendsMode()`, `supportUrl()` |
+| KP-63 | kernklasse | `Simplify\Core\Support\PanelSettings` | simplify | simplify-servermaker, simplify-explain, simplify-hosting | `friendsMode()`, `supportUrl()` |
 | KP-64 | kernklasse | `Simplify\Core\Server\Looks` | simplify | simplify-servermaker | Server Maker |
 | KP-65 | kernklasse | `Simplify\Core\Subdomains\Subdomains` | simplify | simplify-servermaker | Server Maker, website-plugin |
 | KP-66 | kernklasse | `Simplify\Core\Embed\Services\EmbedServers` | simplify | | website-plugin |
 | KP-67 | kernklasse | `Simplify\Core\Health\HostHealth` | simplify | | (geen add-on nu) |
 | KP-81 | kernklasse | `Simplify\Core\Themes\ThemeHooks` | simplify | simplify-themes | Themes (Developer: namen per pagina; Easy: --ps-text-scale) |
+| KP-87 | kernklasse | `Simplify\Core\Support\MenuPath` | simplify | simplify-toolkit, simplify-servermaker | Toolkit en Server Maker (teksten die naar een regel van het beheermenu wijzen) |
 | KP-68 | tokens | `--ps-*` | simplify | simplify-toolkit, simplify-servermaker, simplify-hosting, simplify-themes, simplify-explain | Themes (tokens per onderdeel); andere add-ons met fallback |
 
 ## Klassen van add-ons die andere plugins gebruiken
