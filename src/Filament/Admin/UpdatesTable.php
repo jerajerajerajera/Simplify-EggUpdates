@@ -20,6 +20,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\HtmlString;
 use Livewire\Component;
 use Simplify\Core\Addons\Addon;
+use Simplify\EggUpdates\Addon\EggUpdatesAddon;
 use Simplify\EggUpdates\Addon\EggUpdatesProblems;
 use Simplify\EggUpdates\Filament\Admin\Pages\EggUpdates;
 use Simplify\EggUpdates\Models\EggBackup;
@@ -280,15 +281,15 @@ final class UpdatesTable
                     self::updateAll();
                     self::reload($livewire);
                 }),
-            // With Simplify the settings are under Simplify settings › Add-ons: one place, no gear here.
+            // Always here, next to the eggs they are about. A Simplify before add-on API 19 has them in its own menu.
             Action::make('egg_updates_settings')
                 ->label(fn () => __('simplify-eggupdates::egg-updates.settings.title'))
                 ->hiddenLabel()
                 ->tooltip(fn () => __('simplify-eggupdates::egg-updates.settings.title'))
                 ->icon('tabler-settings')
                 ->color('gray')
-                ->visible(fn () => self::canManage() && ! self::withSimplify())
-                ->url(fn () => EggUpdates::getUrl(panel: 'admin')),
+                ->visible(fn () => self::canManage() && (! self::withSimplify() || self::coreApi() >= 19))
+                ->url(fn () => self::withSimplify() ? (new EggUpdatesAddon)->settingsUrl() : EggUpdates::getUrl(panel: 'admin')),
         ];
     }
 
@@ -431,6 +432,12 @@ final class UpdatesTable
     private static function withSimplify(): bool
     {
         return class_exists(Addon::class);
+    }
+
+    /** The add-on API of the installed Simplify, read at run time. */
+    private static function coreApi(): int
+    {
+        return defined(Addon::class.'::API') ? (int) constant(Addon::class.'::API') : 0;
     }
 
     /**

@@ -1,6 +1,6 @@
 # Regels Simplify
 
-> Eén bron voor alle regels van Simplify (kern en vijf add-ons). De kernrepo is de bron; elke add-on-repo heeft een
+> Eén bron voor alle regels van Simplify (kern en zes add-ons). De kernrepo is de bron; elke add-on-repo heeft een
 > identieke kopie die de documentatie-thread gelijk houdt. Wijzigen alleen via een besluit van de eigenaar (WR-9);
 > besluiten staan in `besluiten.md`, bugs in `bugs.md`. Deze lijst vervangt de regels R1–R70 uit
 > `plannen/werkwijze/werkwijze.md` (tabel "Oud → nieuw" onderaan). De CLAUDE.md in elke repo verwijst hiernaar en bevat
@@ -230,7 +230,10 @@ add-on blijft werken op een oudere kern.
 *Vervangt:* R5.
 
 #### P-4 Admin-menu
-Groep "Simplify", volgorde: kern 1/2, Egg Updates 20, Explain 40, Hosting 50, Server Maker 80, Toolkit 95.
+Een menuregel heet naar wat iemand zoekt, nooit naar de plugin die hem levert (V71). Met de kern bepaalt `AdminTree`
+de plek; een add-on zegt zelf bij welk onderwerp zijn instellingen horen (`Addon::adminPages`). Zonder de kern staan de
+pagina's in Pelicans menu in de groep "Simplify": Egg Updates 20, Explain 40, Hosting 50, Themes 60, Server Maker 80,
+Toolkit 95.
 *Vervangt:* R6.
 
 #### P-5 1.5.5 is de basis
@@ -315,11 +318,13 @@ Pelican-formulier. Zonder Server Maker opent Pelicans formulier in die popup.
 *Vervangt:* R24.
 
 #### P-20 Uitklapgroepen
-Groepen in het admin-menu klappen uit en blijven per browser open of dicht. Bovenaan staan Health, Servers, Nodes,
-People & roles, Integrations, Simplify settings, Pelican settings en System (Plugins, Panel logs, Activity; stable-keuring 13-12); apart daaronder "Simplify add-ons" (elke add-on
-met instellingen of een eigen pagina als eigen regel; Simplify settings › Add-ons is alleen de lijst met Available, stable-keuring 13-12) en daarna
-"Pelican plugins" (heette "Other plugins"). Een losse pagina draagt de pluginnaam.
+Groepen in het admin-menu klappen uit en blijven per browser open of dicht. Vaste volgorde op onderwerp (V71): Servers,
+Nodes, People, Look, Website, Connections, Settings, System (Plugins & add-ons, Panel logs, Activity) en Health.
+Instellingen van Pelican, de kern en de add-ons staan door elkaar bij hun onderwerp; wat meer add-ons delen is één regel.
+Apart daaronder alleen wat geen onderwerp opgeeft: "Simplify add-ons" (add-ons van anderen) en "Pelican plugins". Alle
+instellingen van één add-on samen openen vanuit Plugins & add-ons, voor wie op naam zoekt.
 *Bewaakt door:* audit `other-plugins`, `other-plugins-toggle`, `admin-menu-order`; `tests/admin-tree.php`.
+*Besluit:* V71 (vervangt V51 en de keuze van 13-12).
 *Vervangt:* R25.
 
 #### P-21 Meldingen in het bel-blad

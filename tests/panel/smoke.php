@@ -315,9 +315,11 @@ step('the settings save', function () use ($admin) {
     if (UpdatesTable::available()->exists()) {
         must(str_contains($settings, EggResource::getUrl('index', panel: 'admin')), 'no link to the Eggs page with updates waiting');
     }
-    // Without Simplify the gear on the Eggs page opens the settings; with Simplify they are under Settings › Add-ons.
+    // Without Simplify the gear on the Eggs page opens the settings; with a Simplify
+    // before add-on API 19 they are under Settings › Add-ons. From API 19 the gear is their place there too (V71).
     $eggs = Livewire::actingAs($admin)->test(ListEggs::class);
-    class_exists('Simplify\Core\Addons\Addon') ? $eggs->assertActionHidden('egg_updates_settings') : $eggs->assertActionVisible('egg_updates_settings');
+    $elsewhere = class_exists('Simplify\Core\Addons\Addon') && ! (defined('Simplify\Core\Addons\Addon::API') && constant('Simplify\Core\Addons\Addon::API') >= 19);
+    $elsewhere ? $eggs->assertActionHidden('egg_updates_settings') : $eggs->assertActionVisible('egg_updates_settings');
 });
 step('without Simplify the reason of a dead update link stays under the badge, as in Pelican\'s own tables', function () use ($admin) {
     if (! class_exists('Simplify\Core\Addons\Addon')) {
