@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.0.0-rc.6
+
 - Changed: with the newest Simplify, its settings are one page in the Admin menu, Settings › Plugins › Egg Updates.
 
 ## 2.0.0-rc.5
