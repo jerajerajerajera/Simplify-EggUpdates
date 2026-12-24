@@ -258,11 +258,14 @@ add-ons (`s-fit`).
 *Vervangt:* R10.
 
 #### P-8 Kaart, knoppen in de titelbalk, geen vak-in-vak
-Het contentvak is één kaart; knoppen en Save staan in de titelbalk. Geen vak in een vak.
+Het contentvak is één kaart; knoppen en Save staan in de titelbalk. Geen vak in een vak: een groep heeft een kop met een
+dunne lijn. Uitleg zonder instelling staat in een eigen vakje bovenaan (`ps-about`). Elke pagina heeft dezelfde stijl, ook
+die van Pelican en andere plugins (V73, `page.css`); een formulier houdt de indeling van zijn maker.
 *Vervangt:* R11, R12.
 
 #### P-9 Iconen en knoppen
-Alleen Tabler-iconen. Geen grote rode knoppen; gevaarlijke acties in het ⋯-menu.
+Alleen Tabler-iconen. Geen grote rode knoppen; gevaarlijke acties in het ⋯-menu. Knoppen in de titelbalk tonen hun naam;
+één is de hoofdknop, wat niet past staat achter ⋯ (telefoon: alleen de hoofdknop en ⋯) (V73).
 *Vervangt:* R13, R14.
 
 #### P-10 Laden met placeholders
