@@ -72,7 +72,7 @@ Een nieuwe methode: default + regel in ADDONS.md + `Addon::API` omhoog + een reg
 | KP-34 | addon | `overviewDefaults` | simplify | simplify-themes | Themes; elke nieuwe Customize-keuze hieronder |
 | KP-35 | addon | `mailAccent` | simplify | simplify-themes | Themes (kleur van de mails, Settings › Emails) |
 | KP-80 | addon | `themeHooks` | simplify | simplify-themes (leest), simplify-toolkit (geeft 8 blokken: tk-quick-commands, tk-list, tk-columns, tk-settings, tk-motd, tk-log, tk-counts, tk-connection) | Themes (lijst "Classes and variables" in Developer, stabiele klassen per add-on) |
-| KP-83 | addon | `adminPages` | simplify | simplify-toolkit, simplify-servermaker, simplify-eggupdates, simplify-explain, simplify-hosting, simplify-themes | alle add-ons (plek in het beheermenu; gedeelde sleutels `new-servers`, `game-sites`, `start`) |
+| KP-83 | addon | `adminPages` | simplify | simplify-hosting, simplify-themes | add-ons met een eigen beheerpagina (Tickets, Themes onder Plugins); instellingen krijgen vanzelf een regel onder Settings › Plugins |
 | KP-84 | addon | `tileLinks` | simplify | simplify-toolkit | Toolkit (Update to … op de kaart) |
 | KP-85 | addon | `serverSoftware` | simplify | simplify-toolkit | Toolkit (naam en versie van het modpack) |
 | KP-86 | addon | `lookPages` | simplify | simplify-themes | Themes (My theme onder Customize) |

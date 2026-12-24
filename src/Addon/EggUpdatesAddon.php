@@ -59,16 +59,6 @@ final class EggUpdatesAddon extends Addon
         return EggUpdatesSettings::class;
     }
 
-    /**
-     * No line of its own in Simplify's admin menu (add-on API 19): the settings open from the gear on Eggs.
-     *
-     * @return list<array{key: string, under: string}>
-     */
-    public function adminPages(): array
-    {
-        return [['key' => 'eggs', 'under' => 'eggresource']];
-    }
-
     /** The temporary servers of Test first stay out of Simplify's lists. */
     public function hiddenServerPrefixes(): array
     {
